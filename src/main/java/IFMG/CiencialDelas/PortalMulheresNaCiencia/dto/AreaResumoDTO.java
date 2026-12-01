@@ -1,5 +1,5 @@
 package IFMG.CiencialDelas.PortalMulheresNaCiencia.dto;
 
-/** id e nome. */
+/** Área de atuação como aparece no JSON: só id e nome. */
 public record AreaResumoDTO(Integer id, String nome) {
 }
