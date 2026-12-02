@@ -7,7 +7,7 @@ mesmos do modelo. Alguns tipos foram ajustados para caber os dados reais; cada a
 Os scripts ficam em `src/main/resources/db/`:
 
 - `schema.sql`: cria o banco `portal_mulheres` e as 9 tabelas. Pode rodar de novo sem apagar dados (`CREATE ... IF NOT EXISTS`).
-- `dados.sql`: dados de exemplo (6 áreas, 11 cientistas, 16 contribuições e 5 prêmios), os mesmos mostrados no site.
+- `dados.sql`: dados de exemplo (6 áreas, 27 cientistas, 38 contribuições e 12 prêmios), os mesmos mostrados no site.
   Pode rodar de novo sem duplicar registros (`INSERT IGNORE`).
 
 Os dois scripts usam `utf8mb4` (`SET NAMES utf8mb4` no início), para os acentos serem gravados corretamente.
@@ -92,7 +92,7 @@ nem os limites que o formulário do site aceita. Os tipos abaixo foram ajustados
 | `cientista` | `instituicao_principal` | `VARCHAR(45)` | `VARCHAR(150)` | Nomes de instituições costumam ser longos. Mesmo limite do formulário. |
 | `premio` | `nome` | `VARCHAR(45)` | `VARCHAR(150)` | "Prêmio L'Oréal-UNESCO para Mulheres na Ciência" tem 46 caracteres. |
 | `contribuicao` | `titulo` | `VARCHAR(45)` | `VARCHAR(200)` | Há títulos com mais de 45 caracteres, como "Bactérias fixadoras de nitrogênio em gramíneas" (46). |
-| `contribuicao` | `descricao` | `VARCHAR(45)` | `TEXT` | As descrições são frases inteiras: nos dados de exemplo, têm de 65 a 111 caracteres. O formulário aceita até 2000. |
+| `contribuicao` | `descricao` | `VARCHAR(45)` | `TEXT` | As descrições são frases inteiras: nos dados de exemplo, têm de 65 a 120 caracteres. O formulário aceita até 2000. |
 | `contribuicao` | `link_referencia` | `VARCHAR(45)` | `VARCHAR(500)` | Endereços de referência são longos. O primeiro link dos dados de exemplo já tem 72 caracteres. |
 
 Colunas que continuam como no modelo, com `VARCHAR(45)`: `usuario.nome`, `sugestao_cientista.status`,
@@ -163,7 +163,7 @@ Esse comando apaga **todos** os dados do banco local. No Docker, o equivalente �
 mysql -u root -p --default-character-set=utf8mb4 -e "SELECT id_cientista, nome FROM portal_mulheres.cientista;"
 ```
 
-Devem aparecer as 11 cientistas, com os acentos corretos.
+Devem aparecer as 27 cientistas, com os acentos corretos.
 
 ## Como a aplicação se conecta
 
